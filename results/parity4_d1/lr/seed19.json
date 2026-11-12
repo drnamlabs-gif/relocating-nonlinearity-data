@@ -1,0 +1,23 @@
+{
+ "problem": "parity4",
+ "method": "lr",
+ "d": 1,
+ "seed": 19,
+ "per_tree_nodes": 30,
+ "test_mse": 1.9721522630525295e-31,
+ "test_r2": 1.0,
+ "test_acc": 1.0,
+ "onl_per_feature": [
+  4
+ ],
+ "onl_max": 4,
+ "nodes": [
+  11
+ ],
+ "exprs": [
+  "v_sub(v_mul(v_mul(x3, x0), v_mul(x2, x1)), v_mul(x3, x3))"
+ ],
+ "evals": 2324,
+ "cache_hits": 7776,
+ "seconds": 4.64
+}

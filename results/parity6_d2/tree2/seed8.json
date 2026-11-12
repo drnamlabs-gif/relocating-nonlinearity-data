@@ -1,0 +1,26 @@
+{
+ "problem": "parity6",
+ "method": "tree2",
+ "d": 2,
+ "seed": 8,
+ "per_tree_nodes": 15,
+ "test_mse": 1.00017631630253,
+ "test_r2": -0.00034503700366061985,
+ "test_acc": 0.4935064935064935,
+ "onl_per_feature": [
+  0,
+  0
+ ],
+ "onl_max": 0,
+ "nodes": [
+  3,
+  3
+ ],
+ "exprs": [
+  "v_mul(x0, x0)",
+  "v_sub(x4, x4)"
+ ],
+ "evals": 1587,
+ "cache_hits": 8513,
+ "seconds": 4.23
+}

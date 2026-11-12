@@ -44,6 +44,28 @@ def load_continuous(name, n_points=1000, seed=42):
 
 
 # --------------------------------------------------------------------------
+# Real-world regression datasets (UCI), for the diagnostic-recipe case study
+# --------------------------------------------------------------------------
+REAL = {
+    "airfoil": "airfoil_self_noise.dat",       # 1503 x (5 features + y)
+    "yacht": "yacht_hydrodynamics.data",       # 308 x (6 features + y)
+}
+
+
+def load_real(name):
+    """UCI dataset as (X, y). Features are standardised (an affine map per
+    feature, so no order of nonlinearity is added or removed); the target is
+    left untouched. The train/test split is made per seed by the caller."""
+    import os
+    from sklearn.preprocessing import StandardScaler
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "data_real")
+    M = np.loadtxt(os.path.join(base, REAL[name]))
+    X, y = M[:, :-1], M[:, -1]
+    return StandardScaler().fit_transform(X), y
+
+
+# --------------------------------------------------------------------------
 # Boolean benchmarks
 # --------------------------------------------------------------------------
 def parity_k(X, k):
@@ -59,6 +81,58 @@ def multiplexer6(X):
     return data[np.arange(len(X)), a]
 
 
+def multiplexer11(X):
+    """11-MUX: 3 address bits select one of 8 data bits. Asymmetric control
+    at a larger scale than 6-MUX (requires n_bits = 11)."""
+    a = ((X[:, 0] > 0).astype(int) * 4 + (X[:, 1] > 0).astype(int) * 2
+         + (X[:, 2] > 0).astype(int))
+    data = X[:, 3:11]
+    return data[np.arange(len(X)), a]
+
+
+_JUNTA_CACHE = {}
+
+
+def junta_table(k=4, idx=0):
+    """The idx-th acceptable random k-junta truth table (deterministic).
+
+    A table (length 2**k, +/-1 valued, canonical order of
+    itertools.product([-1,1], repeat=k)) is acceptable iff
+      * its exact Fourier degree equals k   (same ONL as PAR_k), and
+      * it is NOT symmetric in its k inputs (no low-order sufficient
+        statistic by symmetry; Proposition prop:symmetric does not apply).
+    This gives matched pairs for the dissociation experiment: identical
+    order of nonlinearity, but relocation now needs an arbitrary 2**k-entry
+    table rather than parity's fixed alternating map (prop:junta)."""
+    key = (k, idx)
+    if key in _JUNTA_CACHE:
+        return _JUNTA_CACHE[key]
+    rng = np.random.default_rng(777)
+    weights = np.array([bin(i).count("1") for i in range(2 ** k)])
+    found = -1
+    while True:
+        table = rng.choice([-1.0, 1.0], size=2 ** k)
+        if fourier_degree(k, table) != k:
+            continue
+        symmetric = all(len(set(table[weights == w])) == 1
+                        for w in range(k + 1))
+        if symmetric:
+            continue
+        found += 1
+        if found == idx:
+            _JUNTA_CACHE[key] = table
+            return table
+
+
+def junta_k(X, k=4, idx=0):
+    """Evaluate the idx-th random k-junta on the first k bits of X."""
+    table = junta_table(k, idx)
+    bits = (X[:, :k] > 0).astype(int)
+    pos = bits @ (2 ** np.arange(k - 1, -1, -1))
+    # canonical order of product([-1,1],repeat=k): -1 first => bit 0 means -1
+    return table[pos]
+
+
 def load_boolean(name, n_bits=8, seed=42):
     """Full truth table over n_bits, +/-1 encoded, rows shuffled."""
     X = np.array(list(itertools.product([-1.0, 1.0], repeat=n_bits)))
@@ -68,6 +142,13 @@ def load_boolean(name, n_bits=8, seed=42):
         y = parity_k(X, int(name[6:]))
     elif name == "mux6":
         y = multiplexer6(X)
+    elif name == "mux11":
+        y = multiplexer11(X)
+    elif name.startswith("junta"):
+        # name format: junta{k}_{idx}, e.g. junta4_0
+        spec = name[5:]
+        k, idx = spec.split("_")
+        y = junta_k(X, int(k), int(idx))
     else:
         raise ValueError(name)
     return X, y

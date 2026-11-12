@@ -10,14 +10,17 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score, mean_squared_error
 
 from paths import RESULTS
-from benchmarks import (NGUYEN, load_continuous, load_boolean,
-                        estimate_onl, fourier_degree)
+from benchmarks import (NGUYEN, REAL, load_continuous, load_boolean,
+                        load_real, estimate_onl, fourier_degree)
 from gpcore import make_pset, build_toolbox, var_and, semantics
 from learners import LaserFitness, fit_final
 from deap import tools
 
 
 def load(problem, seed, n_points, n_bits):
+    if problem in REAL:
+        X, y = load_real(problem)
+        return X, y, "continuous"
     if problem in NGUYEN:
         X, y = load_continuous(problem, n_points=n_points, seed=seed)
         return X, y, "continuous"
@@ -45,6 +48,8 @@ def main():
     ap.add_argument("--n_bits", type=int, default=8)
     ap.add_argument("--out", default=RESULTS)
     a = ap.parse_args()
+    if a.problem == "mux11":
+        a.n_bits = 11
 
     t0 = time.time()
     X, y, domain = load(a.problem, a.seed, a.n_points, a.n_bits)

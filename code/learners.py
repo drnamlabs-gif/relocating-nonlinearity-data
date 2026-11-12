@@ -24,6 +24,10 @@ def make_learner(name, seed=0):
         return Ridge(alpha=1.0)
     if name == "tree":
         return DecisionTreeRegressor(random_state=seed)
+    if name == "tree2":
+        return DecisionTreeRegressor(max_depth=2, random_state=seed)
+    if name == "tree3":
+        return DecisionTreeRegressor(max_depth=3, random_state=seed)
     if name == "rf":
         return RandomForestRegressor(n_estimators=20, random_state=seed, n_jobs=1)
     if name == "gb":
