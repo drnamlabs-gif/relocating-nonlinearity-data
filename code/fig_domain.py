@@ -2,15 +2,15 @@
 
 (a) Fourier spectrum of each Boolean target. Weight sits at a single level for
     parity, which is what makes k a dial, and is spread for the multiplexer.
-(b) The same quantity on the two continuous targets, where it is read off a
-    curve and therefore moves with the tolerance one chooses.
+(b) The same quantity on measured data (SRBench), read off the held out error
+    curve of polynomial fits; the circled degree is the estimate.
 """
 import itertools, os, sys
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from benchmarks import parity_k, multiplexer6, fourier_spectrum, load_continuous
+from benchmarks import parity_k, multiplexer6, fourier_spectrum
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
 
@@ -42,25 +42,25 @@ for i in range(len(names)):
 ax.set_xlim(-0.5, 8.6)
 fig.colorbar(im, ax=ax, fraction=.035, pad=.14, label="share of the spectrum")
 
-# ---------------- (b) continuous targets: the same quantity is a judgement call
-for name, lab, col in [("nguyen11", r"Nguyen-11, $xy$", "#1f77b4"),
-                       ("nguyen8", r"Nguyen-8, $\sqrt{x}$", "#d62728")]:
-    X, y = load_continuous(name, n_points=1000, seed=42)
-    var, errs = np.var(y), []
-    for d in range(1, 11):
-        Z = PolynomialFeatures(degree=d).fit_transform(X)
-        pred = LinearRegression().fit(Z, y).predict(Z)
-        errs.append(np.mean((pred - y) ** 2) / var)
-    bx.semilogy(range(1, 11), np.maximum(errs, 1e-17), marker="o", ms=4.5,
-                color=col, lw=1.8, label=lab)
-for eps, ls in [(1e-2, ":"), (1e-4, "--"), (1e-6, "-.")]:
-    bx.axhline(eps, color="#666", lw=1.0, ls=ls)
-    bx.text(10.25, eps, f"$\\varepsilon={eps:g}$", fontsize=7.6, va="center")
+# ---------------- (b) measured data (SRBench): the order is an estimate
+import glob, json
+from paths import RESULTS
+SETS = [("557_analcatdata_apnea1", "apnea1", "#1f77b4"), ("banana", "banana", "#d62728"),
+        ("225_puma8NH", "puma8NH", "#2ca02c"), ("690_visualizing_galaxy", "galaxy", "#9467bd"),
+        ("695_chatfield_4", "chatfield_4", "#8c564b"), ("560_bodyfat", "bodyfat", "#e377c2")]
+for ds, lab, col in SETS:
+    C = [json.load(open(f))["poly_cv_curve"] for f in
+         glob.glob(os.path.join(RESULTS, "srbench_direct", f"{ds}_seed*.json"))]
+    L = min(len(c) for c in C)
+    err = 1 - np.median(np.array([c[:L] for c in C]), axis=0)
+    k = int(np.argmin(err))
+    bx.semilogy(range(1, L + 1), err, marker="o", ms=4, color=col, lw=1.6, label=lab)
+    bx.plot(k + 1, err[k], marker="o", ms=10, mfc="none", mec=col, mew=1.6)
 bx.set_xlabel("polynomial degree", fontsize=9)
-bx.set_ylabel("relative squared error", fontsize=9)
-bx.set_title("(b) continuous targets: the order depends on $\\varepsilon$", fontsize=9.8)
-bx.set_xticks(range(1, 11)); bx.set_xlim(0.6, 10.2)
-bx.grid(alpha=.25); bx.legend(fontsize=8, loc="lower left")
+bx.set_ylabel("held out relative error ($1-R^2$, 5-fold CV)", fontsize=9)
+bx.set_title("(b) measured data: the order is an estimate (circled)", fontsize=9.8)
+bx.set_xticks(range(1, 7)); bx.set_xlim(0.7, 6.3)
+bx.grid(alpha=.25, which="both"); bx.legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, frameon=False)
 
 fig.tight_layout()
 fig.savefig(OUT, dpi=175, bbox_inches="tight", facecolor="white")

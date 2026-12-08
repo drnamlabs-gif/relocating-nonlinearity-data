@@ -1,0 +1,23 @@
+{
+ "dataset": "229_pwLinear",
+ "method": "tree",
+ "d": 1,
+ "seed": 25,
+ "test_r2": 0.5743778361783684,
+ "features": [
+  {
+   "n_vars": 4,
+   "onl_1e-4": 3,
+   "onl_1e-2": 1
+  }
+ ],
+ "onl_max_1e-4": 3,
+ "onl_max_1e-2": 1,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

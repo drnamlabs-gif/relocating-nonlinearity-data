@@ -1,0 +1,38 @@
+{
+ "dataset": "560_bodyfat",
+ "method": "gb",
+ "d": 4,
+ "seed": 4,
+ "test_r2": 0.9272562420130264,
+ "features": [
+  {
+   "n_vars": 3,
+   "onl_1e-4": 10,
+   "onl_1e-2": 5
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 6,
+   "onl_1e-2": 4
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 11,
+   "onl_1e-2": 9
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 10,
+   "onl_1e-2": 8
+  }
+ ],
+ "onl_max_1e-4": 11,
+ "onl_max_1e-2": 9,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

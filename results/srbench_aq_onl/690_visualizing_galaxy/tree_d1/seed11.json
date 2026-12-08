@@ -1,0 +1,23 @@
+{
+ "dataset": "690_visualizing_galaxy",
+ "method": "tree",
+ "d": 1,
+ "seed": 11,
+ "test_r2": 0.9436967145072417,
+ "features": [
+  {
+   "n_vars": 2,
+   "onl_1e-4": 11,
+   "onl_1e-2": 6
+  }
+ ],
+ "onl_max_1e-4": 11,
+ "onl_max_1e-2": 6,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

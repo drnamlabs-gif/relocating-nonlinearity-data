@@ -1,0 +1,23 @@
+{
+ "dataset": "556_analcatdata_apnea2",
+ "method": "rf",
+ "d": 1,
+ "seed": 19,
+ "test_r2": 0.8481189716348462,
+ "features": [
+  {
+   "n_vars": 3,
+   "onl_1e-4": 1,
+   "onl_1e-2": 1
+  }
+ ],
+ "onl_max_1e-4": 1,
+ "onl_max_1e-2": 1,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

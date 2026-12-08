@@ -1,0 +1,23 @@
+{
+ "dataset": "225_puma8NH",
+ "method": "lr",
+ "d": 1,
+ "seed": 13,
+ "test_r2": 0.6503330547335542,
+ "features": [
+  {
+   "n_vars": 3,
+   "onl_1e-4": 11,
+   "onl_1e-2": 5
+  }
+ ],
+ "onl_max_1e-4": 11,
+ "onl_max_1e-2": 5,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

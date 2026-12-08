@@ -1,0 +1,39 @@
+{
+ "dataset": "547_no2",
+ "method": "rf",
+ "d": 4,
+ "seed": 17,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 8,
+ "n_train": 350,
+ "n_test": 150,
+ "p": 7,
+ "test_r2": 0.5066326390438974,
+ "test_nmse": 0.4933673609561025,
+ "cv_mse_train": 0.3886892538133353,
+ "onl_per_feature": [
+  1,
+  11,
+  11,
+  11
+ ],
+ "onl_max": 11,
+ "nodes": [
+  3,
+  7,
+  6,
+  7
+ ],
+ "exprs": [
+  "v_sub(x1, x3)",
+  "v_aq(x0, v_add(x0, v_add(x0, x1)))",
+  "v_sub(v_sin(v_sin(x2)), v_sin(x2))",
+  "v_cos(v_sub(x4, v_cos(v_aq(-0.9999236735210411, x1))))"
+ ],
+ "evals": 6674,
+ "cache_hits": 3426,
+ "seconds": 267.21,
+ "host": "node501.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

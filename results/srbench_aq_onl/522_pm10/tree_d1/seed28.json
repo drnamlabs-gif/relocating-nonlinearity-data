@@ -1,0 +1,23 @@
+{
+ "dataset": "522_pm10",
+ "method": "tree",
+ "d": 1,
+ "seed": 28,
+ "test_r2": 0.04267110918431394,
+ "features": [
+  {
+   "n_vars": 1,
+   "onl_1e-4": 7,
+   "onl_1e-2": 5
+  }
+ ],
+ "onl_max_1e-4": 7,
+ "onl_max_1e-2": 5,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

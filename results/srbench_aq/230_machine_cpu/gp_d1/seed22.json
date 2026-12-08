@@ -1,0 +1,30 @@
+{
+ "dataset": "230_machine_cpu",
+ "method": "gp",
+ "d": 1,
+ "seed": 22,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 30,
+ "n_train": 146,
+ "n_test": 63,
+ "p": 6,
+ "test_r2": 0.595154909625536,
+ "test_nmse": 0.404845090374464,
+ "cv_mse_train": 0.13582008117366526,
+ "onl_per_feature": [
+  3
+ ],
+ "onl_max": 3,
+ "nodes": [
+  23
+ ],
+ "exprs": [
+  "v_aq(x2, v_cos(v_sub(v_sin(v_cos(v_sub(x3, x0))), v_sin(v_cos(v_sin(v_sin(v_mul(v_cos(v_sin(x2)), v_add(v_aq(x2, v_sin(x5)), x1)))))))))"
+ ],
+ "evals": 6465,
+ "cache_hits": 3635,
+ "seconds": 2.24,
+ "host": "node504.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

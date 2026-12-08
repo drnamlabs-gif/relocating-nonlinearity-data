@@ -1,0 +1,30 @@
+{
+ "dataset": "522_pm10",
+ "method": "rf",
+ "d": 1,
+ "seed": 24,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 30,
+ "n_train": 350,
+ "n_test": 150,
+ "p": 7,
+ "test_r2": -0.05797432774523448,
+ "test_nmse": 1.0579743277452347,
+ "cv_mse_train": 0.9274617273113797,
+ "onl_per_feature": [
+  11
+ ],
+ "onl_max": 11,
+ "nodes": [
+  22
+ ],
+ "exprs": [
+  "v_aq(x6, v_mul(v_add(x6, x3), v_mul(v_mul(v_mul(v_aq(x0, x0), v_mul(x0, v_mul(-0.35062374737393, v_sin(x6)))), x3), v_mul(x0, x6))))"
+ ],
+ "evals": 7188,
+ "cache_hits": 2912,
+ "seconds": 265.36,
+ "host": "node502.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

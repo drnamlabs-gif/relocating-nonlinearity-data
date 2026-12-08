@@ -1,0 +1,23 @@
+{
+ "dataset": "banana",
+ "method": "mlp",
+ "d": 1,
+ "seed": 22,
+ "test_r2": 0.7163022494427704,
+ "features": [
+  {
+   "n_vars": 2,
+   "onl_1e-4": 10,
+   "onl_1e-2": 4
+  }
+ ],
+ "onl_max_1e-4": 10,
+ "onl_max_1e-2": 4,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

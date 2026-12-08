@@ -1,0 +1,39 @@
+{
+ "dataset": "banana",
+ "method": "gb",
+ "d": 4,
+ "seed": 29,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 8,
+ "n_train": 3500,
+ "n_test": 1500,
+ "p": 2,
+ "test_r2": 0.6952392518871044,
+ "test_nmse": 0.3047607481128955,
+ "cv_mse_train": 0.2774289698379999,
+ "onl_per_feature": [
+  1,
+  9,
+  2,
+  4
+ ],
+ "onl_max": 9,
+ "nodes": [
+  4,
+  6,
+  3,
+  6
+ ],
+ "exprs": [
+  "v_aq(x0, v_cos(-0.06081924550626483))",
+  "v_aq(x0, v_sub(v_sin(x1), x0))",
+  "v_mul(x1, x0)",
+  "v_sub(x1, v_cos(v_sub(-0.28649503972355483, x0)))"
+ ],
+ "evals": 5623,
+ "cache_hits": 4477,
+ "seconds": 1976.9,
+ "host": "node511.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

@@ -1,0 +1,38 @@
+{
+ "dataset": "690_visualizing_galaxy",
+ "method": "mlp",
+ "d": 4,
+ "seed": 7,
+ "test_r2": 0.9308219298603487,
+ "features": [
+  {
+   "n_vars": 1,
+   "onl_1e-4": 1,
+   "onl_1e-2": 1
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 9,
+   "onl_1e-2": 4
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 9,
+   "onl_1e-2": 5
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 1,
+   "onl_1e-2": 1
+  }
+ ],
+ "onl_max_1e-4": 9,
+ "onl_max_1e-2": 5,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "dataset": "557_analcatdata_apnea1",
+ "method": "rf",
+ "d": 1,
+ "seed": 9,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 30,
+ "n_train": 332,
+ "n_test": 143,
+ "p": 3,
+ "test_r2": 0.881629202734586,
+ "test_nmse": 0.11837079726541407,
+ "cv_mse_train": 0.06332154149372173,
+ "onl_per_feature": [
+  11
+ ],
+ "onl_max": 11,
+ "nodes": [
+  30
+ ],
+ "exprs": [
+  "v_aq(x1, v_add(v_add(x0, x0), v_aq(v_add(x0, v_cos(v_sin(v_mul(v_add(v_cos(x2), v_sin(x1)), x2)))), v_sub(v_cos(v_sin(v_mul(x0, x2))), v_cos(v_add(v_add(x0, x0), x0))))))"
+ ],
+ "evals": 6395,
+ "cache_hits": 3705,
+ "seconds": 219.07,
+ "host": "node502.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

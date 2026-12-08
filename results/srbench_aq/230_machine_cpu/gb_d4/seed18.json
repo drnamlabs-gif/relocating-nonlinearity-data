@@ -1,0 +1,39 @@
+{
+ "dataset": "230_machine_cpu",
+ "method": "gb",
+ "d": 4,
+ "seed": 18,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 8,
+ "n_train": 146,
+ "n_test": 63,
+ "p": 6,
+ "test_r2": 0.5024825356878548,
+ "test_nmse": 0.4975174643121453,
+ "cv_mse_train": 0.05454029814020086,
+ "onl_per_feature": [
+  2,
+  2,
+  3,
+  3
+ ],
+ "onl_max": 3,
+ "nodes": [
+  7,
+  3,
+  6,
+  6
+ ],
+ "exprs": [
+  "v_add(x2, v_add(x3, v_mul(x4, x4)))",
+  "v_mul(x4, x1)",
+  "v_aq(v_add(-0.40232835972216696, x5), v_cos(x1))",
+  "v_add(x1, v_cos(v_add(0.002374884591002102, x2)))"
+ ],
+ "evals": 6389,
+ "cache_hits": 3711,
+ "seconds": 197.57,
+ "host": "node514.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

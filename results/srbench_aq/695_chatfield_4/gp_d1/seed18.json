@@ -1,0 +1,30 @@
+{
+ "dataset": "695_chatfield_4",
+ "method": "gp",
+ "d": 1,
+ "seed": 18,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 30,
+ "n_train": 164,
+ "n_test": 71,
+ "p": 12,
+ "test_r2": 0.8001719363005346,
+ "test_nmse": 0.19982806369946537,
+ "cv_mse_train": 0.11624304153208412,
+ "onl_per_feature": [
+  11
+ ],
+ "onl_max": 11,
+ "nodes": [
+  22
+ ],
+ "exprs": [
+  "v_aq(x11, v_mul(v_cos(v_sub(v_cos(x11), v_aq(x5, x10))), v_sub(v_cos(x9), v_aq(x8, v_add(x0, v_add(x10, v_aq(x8, x0)))))))"
+ ],
+ "evals": 7084,
+ "cache_hits": 3016,
+ "seconds": 1.89,
+ "host": "node504.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

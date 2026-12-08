@@ -1,0 +1,38 @@
+{
+ "dataset": "557_analcatdata_apnea1",
+ "method": "tree",
+ "d": 4,
+ "seed": 8,
+ "test_r2": 0.8405741680220847,
+ "features": [
+  {
+   "n_vars": 2,
+   "onl_1e-4": 1,
+   "onl_1e-2": 1
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 8,
+   "onl_1e-2": 6
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 4,
+   "onl_1e-2": 3
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 1,
+   "onl_1e-2": 1
+  }
+ ],
+ "onl_max_1e-4": 8,
+ "onl_max_1e-2": 6,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

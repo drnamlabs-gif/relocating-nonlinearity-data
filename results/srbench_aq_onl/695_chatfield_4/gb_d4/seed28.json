@@ -1,0 +1,38 @@
+{
+ "dataset": "695_chatfield_4",
+ "method": "gb",
+ "d": 4,
+ "seed": 28,
+ "test_r2": 0.8190660658047973,
+ "features": [
+  {
+   "n_vars": 2,
+   "onl_1e-4": 1,
+   "onl_1e-2": 1
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 4,
+   "onl_1e-2": 3
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 5,
+   "onl_1e-2": 3
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 7,
+   "onl_1e-2": 3
+  }
+ ],
+ "onl_max_1e-4": 7,
+ "onl_max_1e-2": 3,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

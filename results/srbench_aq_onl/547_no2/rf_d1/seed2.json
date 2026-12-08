@@ -1,0 +1,23 @@
+{
+ "dataset": "547_no2",
+ "method": "rf",
+ "d": 1,
+ "seed": 2,
+ "test_r2": -0.01707152169834303,
+ "features": [
+  {
+   "n_vars": 5,
+   "onl_1e-4": 6,
+   "onl_1e-2": 1
+  }
+ ],
+ "onl_max_1e-4": 6,
+ "onl_max_1e-2": 1,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

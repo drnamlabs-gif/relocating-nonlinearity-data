@@ -1,0 +1,38 @@
+{
+ "dataset": "556_analcatdata_apnea2",
+ "method": "mlp",
+ "d": 4,
+ "seed": 27,
+ "test_r2": 0.736582740662552,
+ "features": [
+  {
+   "n_vars": 2,
+   "onl_1e-4": 5,
+   "onl_1e-2": 2
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 2,
+   "onl_1e-2": 2
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 4,
+   "onl_1e-2": 2
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 7,
+   "onl_1e-2": 7
+  }
+ ],
+ "onl_max_1e-4": 7,
+ "onl_max_1e-2": 7,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

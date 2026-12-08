@@ -1,0 +1,30 @@
+{
+ "dataset": "225_puma8NH",
+ "method": "rf",
+ "d": 1,
+ "seed": 27,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 30,
+ "n_train": 3500,
+ "n_test": 1500,
+ "p": 8,
+ "test_r2": 0.4292125501666785,
+ "test_nmse": 0.5707874498333214,
+ "cv_mse_train": 0.5214623742639477,
+ "onl_per_feature": [
+  11
+ ],
+ "onl_max": 11,
+ "nodes": [
+  23
+ ],
+ "exprs": [
+  "v_add(v_aq(x1, v_sub(v_aq(x2, v_aq(x6, v_aq(x1, v_cos(v_cos(x3))))), v_cos(v_cos(v_aq(x1, x1))))), v_aq(x2, v_cos(v_cos(x1))))"
+ ],
+ "evals": 6845,
+ "cache_hits": 3255,
+ "seconds": 846.1,
+ "host": "node502.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

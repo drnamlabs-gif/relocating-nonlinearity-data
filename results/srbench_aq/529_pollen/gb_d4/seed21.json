@@ -1,0 +1,39 @@
+{
+ "dataset": "529_pollen",
+ "method": "gb",
+ "d": 4,
+ "seed": 21,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 8,
+ "n_train": 2693,
+ "n_test": 1155,
+ "p": 4,
+ "test_r2": 0.7889143508293455,
+ "test_nmse": 0.2110856491706546,
+ "cv_mse_train": 0.21634472535385696,
+ "onl_per_feature": [
+  1,
+  1,
+  5,
+  1
+ ],
+ "onl_max": 5,
+ "nodes": [
+  5,
+  3,
+  7,
+  7
+ ],
+ "exprs": [
+  "v_sub(v_add(x3, x3), x2)",
+  "v_mul(0.7088202179174641, x3)",
+  "v_aq(v_add(x0, x3), v_add(x3, x0))",
+  "v_sub(v_add(x3, x0), v_sub(x1, x0))"
+ ],
+ "evals": 6403,
+ "cache_hits": 3697,
+ "seconds": 1432.0,
+ "host": "node513.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

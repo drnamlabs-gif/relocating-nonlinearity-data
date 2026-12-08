@@ -1,0 +1,39 @@
+{
+ "dataset": "560_bodyfat",
+ "method": "rf",
+ "d": 4,
+ "seed": 21,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 8,
+ "n_train": 176,
+ "n_test": 76,
+ "p": 14,
+ "test_r2": 0.980884186710533,
+ "test_nmse": 0.019115813289466953,
+ "cv_mse_train": 0.022645175132650967,
+ "onl_per_feature": [
+  11,
+  11,
+  2,
+  11
+ ],
+ "onl_max": 11,
+ "nodes": [
+  7,
+  4,
+  5,
+  5
+ ],
+ "exprs": [
+  "v_aq(x0, v_aq(v_mul(x13, x3), x11))",
+  "v_sin(v_sub(x0, x7))",
+  "v_sub(x0, v_aq(0.1543328500798482, x0))",
+  "v_sub(v_aq(x3, x3), x0)"
+ ],
+ "evals": 5293,
+ "cache_hits": 4807,
+ "seconds": 183.01,
+ "host": "node501.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

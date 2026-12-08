@@ -1,0 +1,23 @@
+{
+ "dataset": "titanic",
+ "method": "gb",
+ "d": 1,
+ "seed": 10,
+ "test_r2": 0.37067525912072086,
+ "features": [
+  {
+   "n_vars": 3,
+   "onl_1e-4": 7,
+   "onl_1e-2": 3
+  }
+ ],
+ "onl_max_1e-4": 7,
+ "onl_max_1e-2": 3,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

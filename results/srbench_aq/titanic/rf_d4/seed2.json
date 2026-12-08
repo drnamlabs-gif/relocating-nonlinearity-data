@@ -1,0 +1,39 @@
+{
+ "dataset": "titanic",
+ "method": "rf",
+ "d": 4,
+ "seed": 2,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 8,
+ "n_train": 1469,
+ "n_test": 630,
+ "p": 8,
+ "test_r2": 0.2647270942328982,
+ "test_nmse": 0.7352729057671018,
+ "cv_mse_train": 0.681125256050519,
+ "onl_per_feature": [
+  1,
+  1,
+  4,
+  1
+ ],
+ "onl_max": 4,
+ "nodes": [
+  5,
+  2,
+  6,
+  3
+ ],
+ "exprs": [
+  "v_add(v_aq(x3, -0.17040746980187582), x2)",
+  "v_sin(x0)",
+  "v_mul(v_sin(v_aq(x7, x7)), x0)",
+  "v_aq(x7, 0.873667949732517)"
+ ],
+ "evals": 7098,
+ "cache_hits": 3002,
+ "seconds": 464.98,
+ "host": "node501.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

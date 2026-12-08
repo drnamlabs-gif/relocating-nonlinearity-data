@@ -33,6 +33,13 @@ def v_div(a, b):
         return np.where(np.abs(b) > 1e-6, np.divide(a, b), 1.0)
 
 
+def v_aq(a, b):
+    """Analytic quotient a / sqrt(1 + b^2) (Ni, Drieberg and Rockett 2013):
+    smooth, no poles, used for the SRBench runs."""
+    with np.errstate(all="ignore"):
+        return np.divide(a, np.sqrt(1.0 + np.multiply(b, b)))
+
+
 def v_sin(a):
     with np.errstate(all="ignore"):
         return np.sin(a)
@@ -49,8 +56,8 @@ def make_pset(n_vars, domain):
     pset.addPrimitive(v_add, 2)
     pset.addPrimitive(v_sub, 2)
     pset.addPrimitive(v_mul, 2)
-    if domain == "continuous":
-        pset.addPrimitive(v_div, 2)
+    if domain in ("continuous", "continuous_aq"):
+        pset.addPrimitive(v_aq if domain == "continuous_aq" else v_div, 2)
         pset.addPrimitive(v_sin, 1)
         pset.addPrimitive(v_cos, 1)
         pset.addEphemeralConstant("rand101", lambda: random.uniform(-1, 1))

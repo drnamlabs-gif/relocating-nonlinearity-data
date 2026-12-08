@@ -1,0 +1,23 @@
+{
+ "dataset": "229_pwLinear",
+ "method": "gp",
+ "d": 1,
+ "seed": 29,
+ "test_r2": 0.5106611488048629,
+ "features": [
+  {
+   "n_vars": 6,
+   "onl_1e-4": 4,
+   "onl_1e-2": 3
+  }
+ ],
+ "onl_max_1e-4": 4,
+ "onl_max_1e-2": 3,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

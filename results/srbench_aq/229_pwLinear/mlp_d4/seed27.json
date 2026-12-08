@@ -1,0 +1,39 @@
+{
+ "dataset": "229_pwLinear",
+ "method": "mlp",
+ "d": 4,
+ "seed": 27,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 8,
+ "n_train": 140,
+ "n_test": 60,
+ "p": 10,
+ "test_r2": 0.868880764328528,
+ "test_nmse": 0.13111923567147196,
+ "cv_mse_train": 0.09705620038351037,
+ "onl_per_feature": [
+  2,
+  11,
+  11,
+  2
+ ],
+ "onl_max": 11,
+ "nodes": [
+  7,
+  7,
+  8,
+  5
+ ],
+ "exprs": [
+  "v_sub(x0, v_mul(v_mul(x6, 0.43103497170433025), x0))",
+  "v_aq(v_add(x1, x2), v_add(x1, x0))",
+  "v_aq(x0, v_aq(x6, v_sub(v_sin(x0), x4)))",
+  "v_aq(v_add(x5, x4), x0)"
+ ],
+ "evals": 5925,
+ "cache_hits": 4175,
+ "seconds": 618.06,
+ "host": "node500.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}

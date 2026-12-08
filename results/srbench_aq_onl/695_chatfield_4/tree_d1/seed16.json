@@ -1,0 +1,23 @@
+{
+ "dataset": "695_chatfield_4",
+ "method": "tree",
+ "d": 1,
+ "seed": 16,
+ "test_r2": 0.6061182020198163,
+ "features": [
+  {
+   "n_vars": 6,
+   "onl_1e-4": 6,
+   "onl_1e-2": 2
+  }
+ ],
+ "onl_max_1e-4": 6,
+ "onl_max_1e-2": 2,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

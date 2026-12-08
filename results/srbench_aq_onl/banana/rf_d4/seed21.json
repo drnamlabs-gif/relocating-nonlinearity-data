@@ -1,0 +1,38 @@
+{
+ "dataset": "banana",
+ "method": "rf",
+ "d": 4,
+ "seed": 21,
+ "test_r2": 0.6661446798237998,
+ "features": [
+  {
+   "n_vars": 2,
+   "onl_1e-4": 10,
+   "onl_1e-2": 4
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 5,
+   "onl_1e-2": 3
+  },
+  {
+   "n_vars": 2,
+   "onl_1e-4": 5,
+   "onl_1e-2": 3
+  },
+  {
+   "n_vars": 1,
+   "onl_1e-4": 3,
+   "onl_1e-2": 3
+  }
+ ],
+ "onl_max_1e-4": 10,
+ "onl_max_1e-2": 4,
+ "probe": {
+  "n": 20000,
+  "jitter_sd": 0.1,
+  "discrete_max": 10,
+  "max_deg": 10,
+  "max_terms": 2000
+ }
+}

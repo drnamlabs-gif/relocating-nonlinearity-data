@@ -1,0 +1,30 @@
+{
+ "dataset": "690_visualizing_galaxy",
+ "method": "mlp",
+ "d": 1,
+ "seed": 17,
+ "engine": "multitree_epslex",
+ "division": "aq",
+ "per_tree_nodes": 30,
+ "n_train": 226,
+ "n_test": 97,
+ "p": 4,
+ "test_r2": 0.9693765744696158,
+ "test_nmse": 0.030623425530384225,
+ "cv_mse_train": 0.029973348732993822,
+ "onl_per_feature": [
+  11
+ ],
+ "onl_max": 11,
+ "nodes": [
+  30
+ ],
+ "exprs": [
+  "v_aq(v_add(v_aq(v_add(v_sub(v_sub(0.5488890258082084, 0.8636042897506326), v_aq(x1, x3)), v_sin(v_aq(x0, x0))), x2), v_sin(v_sub(-0.9463280126948075, v_aq(v_aq(v_sin(x1), v_sin(x1)), v_sub(v_sin(x1), x3))))), 0.8636042897506326)"
+ ],
+ "evals": 5834,
+ "cache_hits": 4266,
+ "seconds": 742.16,
+ "host": "node516.cluster",
+ "cpu": "AMD EPYC 9655 96-Core Processor"
+}
