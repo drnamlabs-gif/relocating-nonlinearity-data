@@ -2,7 +2,7 @@
 
 Supporting data and code for the paper *Relocating Nonlinearity: How a
 Downstream Learner Reshapes What Genetic Programming Must Evolve* (Nam H.
-Le, submitted to Swarm and Evolutionary Computation).
+Le, accepted in Swarm and Evolutionary Computation, 2026).
 
 - `code/`: experiment scripts (`run.py`, `sweep.py`, `multifeature.py`,
   `srbench_run.py`), the GP engine (`gpcore.py`), the lifetime learners
